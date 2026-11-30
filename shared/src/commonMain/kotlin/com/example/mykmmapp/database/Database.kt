@@ -18,8 +18,8 @@ class Database(driverFactory: DatabaseDriverFactory) {
 
     fun insertPost(post: PostEntity) {
         queries.insert(
-            id = post.id.toLong(),
-            userId = post.userId.toLong(),
+            id = post.id,
+            userId = post.userId,
             title = post.title,
             desc = post.desc,
         )
@@ -29,8 +29,8 @@ class Database(driverFactory: DatabaseDriverFactory) {
         queries.transaction {
             posts.forEach {
                 queries.insert(
-                    id = it.id.toLong(),
-                    userId = it.userId.toLong(),
+                    id = it.id,
+                    userId = it.userId,
                     title = it.title,
                     desc = it.desc,
                 )

@@ -1,10 +1,13 @@
+@file:Suppress("EXPECT_ACTUAL_CLASSIFIERS_ARE_IN_BETA_WARNING")
+
 package com.example.mykmmapp.data.network
 
 import android.content.Context
 import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
+import androidx.core.content.edit
 
-actual class TokenStorageImp(private val context: Context): TokenStorage {
+actual class TokenStorageImp(context: Context): TokenStorage {
     private val masterKey = MasterKey.Builder(context)
         .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
         .build()
@@ -22,11 +25,11 @@ actual class TokenStorageImp(private val context: Context): TokenStorage {
     }
 
     actual override suspend fun saveToken(token: String) {
-        prefs.edit().putString("token", token).apply()
+        prefs.edit { putString("token", token) }
     }
 
     actual override suspend fun clearToken() {
-        prefs.edit().remove("token").apply()
+        prefs.edit { remove("token") }
     }
 
 }
